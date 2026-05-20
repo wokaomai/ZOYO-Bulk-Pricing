@@ -1,0 +1,134 @@
+/**
+ * ZOYO Bulk Pricing - Admin Styles
+ */
+
+/* Panel wrapper */
+.zoyo-bulk-pricing-wrapper,
+.zoyo-bulk-pricing-variation-wrapper {
+    padding: 12px 16px;
+}
+
+.zoyo-bulk-pricing-wrapper h4,
+.zoyo-bulk-pricing-variation-wrapper h4 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.zoyo-bulk-pricing-wrapper .description,
+.zoyo-bulk-pricing-variation-wrapper .description {
+    margin-bottom: 12px;
+    color: #646970;
+    font-size: 12px;
+}
+
+/* Rules table */
+.zoyo-bulk-pricing-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+    background: #fff;
+}
+
+.zoyo-bulk-pricing-table thead th {
+    background: #f0f0f1;
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1d2327;
+    border-bottom: 1px solid #c3c4c7;
+}
+
+.zoyo-bulk-pricing-table tbody td {
+    padding: 8px 10px;
+    vertical-align: middle;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.zoyo-bulk-pricing-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.zoyo-bulk-pricing-table tbody tr:hover {
+    background: #f6f7f7;
+}
+
+/* Sort column */
+.zoyo-col-sort {
+    width: 30px;
+    text-align: center !important;
+}
+
+.zoyo-sortable-handle {
+    cursor: grab;
+    color: #8c8f94;
+    font-size: 16px;
+}
+
+.zoyo-sortable-handle:hover {
+    color: #2271b1;
+}
+
+.zoyo-sortable-handle:active {
+    cursor: grabbing;
+}
+
+/* Input fields */
+.zoyo-bulk-pricing-table input[type="number"] {
+    width: 80px;
+    padding: 4px 8px;
+    font-size: 13px;
+}
+
+.zoyo-bulk-pricing-table input[type="checkbox"] {
+    margin: 0;
+}
+
+/* Validation error state */
+.zoyo-field-error {
+    border-color: #d63638 !important;
+    box-shadow: 0 0 0 1px #d63638 !important;
+}
+
+/* Sortable placeholder */
+.zoyo-sortable-placeholder {
+    background: #e8f0fe;
+    height: 40px;
+    border: 1px dashed #2271b1;
+}
+
+/* Actions row */
+.zoyo-bulk-pricing-actions {
+    margin: 0;
+    padding: 0;
+}
+
+.zoyo-bulk-pricing-actions .button {
+    margin-right: 8px;
+}
+
+/* Remove button */
+.zoyo-remove-rule {
+    color: #d63638 !important;
+    border-color: #d63638 !important;
+}
+
+.zoyo-remove-rule:hover {
+    background: #d63638 !important;
+    color: #fff !important;
+}
+
+/* Variation wrapper spacing */
+.zoyo-bulk-pricing-variation-wrapper {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Tab icon */
+#woocommerce-product-data ul.wc-tabs li.zoyo_bulk_pricing_options a::before {
+    content: "\f155";
+    font-family: dashicons;
+}
