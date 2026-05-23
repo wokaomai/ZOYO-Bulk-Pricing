@@ -63,9 +63,14 @@ Set bulk pricing rules:
 
 **WooCommerce API:**
 
-The plugin extends the WooCommerce Product API:
-`GET /wp-json/wc/v3/products/{id}` - includes `bulk_pricing` field
-`PUT /wp-json/wc/v3/products/{id}` - accepts `bulk_pricing` field
+The plugin extends the WooCommerce Product API. The `bulk_pricing` field can be supplied in the same request that creates or updates a product (or a variation), so external systems (ERP, PIM, n8n, Feishu, etc.) can provision a product and its tiered prices in a single call:
+
+`POST /wp-json/wc/v3/products` - accepts `bulk_pricing` field on creation
+`PUT  /wp-json/wc/v3/products/{id}` - accepts `bulk_pricing` field on update
+`GET  /wp-json/wc/v3/products/{id}` - response includes `bulk_pricing` field
+`POST /wp-json/wc/v3/products/{parent_id}/variations` - accepts `bulk_pricing` on variation creation
+`PUT  /wp-json/wc/v3/products/{parent_id}/variations/{id}` - accepts `bulk_pricing` on variation update
+`POST /wp-json/wc/v3/products/batch` - accepts `bulk_pricing` inside `create` / `update` items
 
 == REST API Examples ==
 
@@ -86,6 +91,67 @@ The plugin extends the WooCommerce Product API:
   -u consumer_key:consumer_secret \
   -H "Content-Type: application/json" \
   -d '{"bulk_pricing":[{"min_qty":1,"max_qty":9,"price":"12.00","moq":1,"enabled":true},{"min_qty":10,"max_qty":49,"price":"10.50","moq":10,"enabled":true},{"min_qty":50,"max_qty":"","price":"9.20","moq":50,"enabled":true}]}'`
+
+**WooCommerce API - Create product with bulk pricing in one request:**
+
+`curl -X POST "https://yoursite.com/wp-json/wc/v3/products" \
+  -u consumer_key:consumer_secret \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Wholesale Sample A",
+    "type": "simple",
+    "regular_price": "12.00",
+    "sku": "BULK-A-001",
+    "manage_stock": true,
+    "stock_quantity": 1000,
+    "bulk_pricing": [
+      {"min_qty": 1,  "max_qty": 9,  "price": "12.00", "moq": 1,  "enabled": true},
+      {"min_qty": 10, "max_qty": 49, "price": "10.50", "moq": 10, "enabled": true},
+      {"min_qty": 50, "max_qty": "", "price": "9.20",  "moq": 50, "enabled": true}
+    ]
+  }'`
+
+**WooCommerce API - Create variation with bulk pricing in one request:**
+
+`curl -X POST "https://yoursite.com/wp-json/wc/v3/products/{parent_id}/variations" \
+  -u consumer_key:consumer_secret \
+  -H "Content-Type: application/json" \
+  -d '{
+    "regular_price": "15.00",
+    "attributes": [{"id": 1, "option": "Red"}],
+    "bulk_pricing": [
+      {"min_qty": 10, "max_qty": "", "price": "12.00", "moq": 10, "enabled": true}
+    ]
+  }'`
+
+**WooCommerce API - Batch create multiple products with bulk pricing:**
+
+`curl -X POST "https://yoursite.com/wp-json/wc/v3/products/batch" \
+  -u consumer_key:consumer_secret \
+  -H "Content-Type: application/json" \
+  -d '{
+    "create": [
+      {
+        "name": "Wholesale Sample A",
+        "type": "simple",
+        "regular_price": "12.00",
+        "sku": "BULK-A-001",
+        "bulk_pricing": [
+          {"min_qty": 10, "max_qty": "", "price": "9.20", "moq": 10, "enabled": true}
+        ]
+      },
+      {
+        "name": "Wholesale Sample B",
+        "type": "simple",
+        "regular_price": "20.00",
+        "sku": "BULK-B-001",
+        "bulk_pricing": [
+          {"min_qty": 5,  "max_qty": 19, "price": "18.00", "moq": 5,  "enabled": true},
+          {"min_qty": 20, "max_qty": "", "price": "15.00", "moq": 20, "enabled": true}
+        ]
+      }
+    ]
+  }'`
 
 == n8n Integration Example ==
 
@@ -127,6 +193,10 @@ Yes. The plugin declares HPOS compatibility.
 = What happens if a customer tries to add less than MOQ? =
 
 They will see an error message: "Minimum order quantity is X" and the item won't be added to cart.
+
+= Can I create a product and import its bulk pricing in a single API call? =
+
+Yes. Include a `bulk_pricing` array in the body of `POST /wp-json/wc/v3/products` (or `POST /wp-json/wc/v3/products/{parent_id}/variations` for variations, or inside `create` items of `POST /wp-json/wc/v3/products/batch`). The plugin hooks into `woocommerce_rest_insert_product_object`, which fires on both create and update, so the rules are persisted as part of the same request.
 
 == Changelog ==
 
